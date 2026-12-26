@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DowVideo – Tải video và âm thanh</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFC61A'/%3E%3Cpath d='M12 6h8v9h6L16 26 6 15h6z' fill='%2316130A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="source">
+    <p class="brand">DowVideo</p>
+
+    <div class="source-main">
+      <h1>Dán link,<br>tải về máy.</h1>
+      <form id="link-form" novalidate>
+        <label for="url">Link video YouTube, TikTok hoặc Facebook</label>
+        <div class="field">
+          <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" aria-describedby="link-error">
+          <button type="button" id="paste" class="btn-quiet">Dán</button>
+        </div>
+        <button type="submit" id="find" class="btn-main">Lấy video</button>
+        <p id="link-error" class="link-error" role="alert"></p>
+      </form>
+    </div>
+
+    <svg class="arrow" viewBox="0 0 400 400" aria-hidden="true">
+      <defs><clipPath id="arrow-shape"><path d="M130 0h140v190h110L200 390 20 190h110z"/></clipPath></defs>
+      <g clip-path="url(#arrow-shape)">
+        <rect class="arrow-base" width="400" height="400"/>
+        <rect class="arrow-fill" id="arrow-fill" width="400" height="400"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+    <section id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Các loại link dùng được</h2>
+      <dl>
+        <div><dt>YouTube</dt><dd>Video, Shorts, YouTube Music<span>youtube.com/watch?v=…, youtu.be/…</span></dd></div>
+        <div><dt>TikTok</dt><dd>Video công khai<span>tiktok.com/@ten/video/…, vt.tiktok.com/…</span></dd></div>
+        <div><dt>Facebook</dt><dd>Video và Reels công khai<span>facebook.com/reel/…, fb.watch/…</span></dd></div>
+      </dl>
+    </section>
+
+    <section id="loading" aria-live="polite" hidden>
+      <p class="sr">Đang đọc thông tin video</p>
+      <div class="video-head" aria-hidden="true">
+        <div class="thumb bone"></div>
+        <div class="video-text"><div class="bone line"></div><div class="bone line short"></div></div>
+      </div>
+      <div class="bone row"></div><div class="bone row"></div><div class="bone row"></div>
+    </section>
+
+    <section id="result" aria-labelledby="video-title" hidden>
+      <div class="video-head">
+        <div class="thumb"><img id="thumb" alt="" referrerpolicy="no-referrer"><span id="duration"></span></div>
+        <div class="video-text"><h2 id="video-title" tabindex="-1"></h2><p id="video-author"></p></div>
+      </div>
+      <form id="format-form">
+        <fieldset class="kinds">
+          <legend class="sr">Loại file</legend>
+          <label><input type="radio" name="kind" value="video" checked><span>Video</span></label>
+          <label><input type="radio" name="kind" value="audio"><span>Âm thanh</span></label>
+        </fieldset>
+        <fieldset class="options">
+          <legend class="sr">Chất lượng</legend>
+          <div id="options"></div>
+        </fieldset>
+        <button type="submit" id="download" class="btn-main"></button>
+        <p id="download-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title" hidden>
+      <h2 id="downloads-title">Lượt tải</h2>
+      <ul id="jobs"></ul>
+    </section>
+
+    <p class="legal">Chỉ tải nội dung của bạn hoặc nội dung bạn được phép sử dụng.</p>
+  </main>
+</div>
+<p class="sr" id="announce" role="status"></p>
+<script src="/static/app.js"></script>
+</body>
+</html>
